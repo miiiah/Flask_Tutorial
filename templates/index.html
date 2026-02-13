@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Flask - Interactive Python Web Framework Tutorial</title>
+    <meta name="description"
+        content="Master Flask, the lightweight Python web framework. Interactive tutorials, code examples, and hands-on learning.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <path d="M16 4L4 10V22L16 28L28 22V10L16 4Z" fill="url(#logo-gradient)" stroke="white"
+                        stroke-width="2" />
+                    <defs>
+                        <linearGradient id="logo-gradient" x1="4" y1="4" x2="28" y2="28">
+                            <stop offset="0%" stop-color="#00d4ff" />
+                            <stop offset="100%" stop-color="#7b2ff7" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>Flask Mastery</span>
+            </div>
+            <div class="nav-links">
+                <a href="#intro" class="nav-link">Introduction</a>
+                <a href="#setup" class="nav-link">Setup</a>
+                <a href="#basics" class="nav-link">Basics</a>
+                <a href="#routing" class="nav-link">Routing</a>
+                <a href="#templates" class="nav-link">Templates</a>
+                <a href="#examples" class="nav-link">Examples</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Master <span class="gradient-text">Flask</span>
+            </h1>
+            <p class="hero-subtitle">Build powerful web applications with Python's most elegant framework</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('setup')">Get Started</button>
+                <button class="btn btn-secondary" onclick="scrollToSection('examples')">View Examples</button>
+            </div>
+        </div>
+        <div class="hero-code">
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="code-dots">
+                        <span class="dot dot-red"></span>
+                        <span class="dot dot-yellow"></span>
+                        <span class="dot dot-green"></span>
+                    </div>
+                    <span class="code-title">app.py</span>
+                </div>
+                <pre><code><span class="keyword">from</span> flask <span class="keyword">import</span> Flask
+
+app = Flask(__name__)
+
+<span class="decorator">@app.route</span>(<span class="string">'/'</span>)
+<span class="keyword">def</span> <span class="function">hello</span>():
+    <span class="keyword">return</span> <span class="string">'Hello, Flask!'</span>
+
+<span class="keyword">if</span> __name__ == <span class="string">'__main__'</span>:
+    app.run(debug=<span class="keyword">True</span>)</code></pre>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="intro" class="section">
+            <h2 class="section-title">What is Flask?</h2>
+            <div class="card-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Lightweight</h3>
+                    <p>Flask is a micro web framework that doesn't require particular tools or libraries. It's simple
+                        yet powerful.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Flexible</h3>
+                    <p>Build anything from simple APIs to complex web applications. Flask doesn't impose any
+                        dependencies.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Easy to Learn</h3>
+                    <p>With minimal boilerplate code, Flask is perfect for beginners and experts alike.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="setup" class="section">
+            <h2 class="section-title">Installation & Setup</h2>
+            <div class="tutorial-card">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Install Flask</h3>
+                    <p>First, make sure you have Python installed. Then install Flask using pip:</p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code>pip install flask</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tutorial-card">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Create Your First App</h3>
+                    <p>Create a file named <code class="inline-code">app.py</code> with the following code:</p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code><span class="keyword">from</span> flask <span class="keyword">import</span> Flask
+
+app = Flask(__name__)
+
+<span class="decorator">@app.route</span>(<span class="string">'/'</span>)
+<span class="keyword">def</span> <span class="function">home</span>():
+    <span class="keyword">return</span> <span class="string">'Welcome to Flask!'</span>
+
+<span class="keyword">if</span> __name__ == <span class="string">'__main__'</span>:
+    app.run(debug=<span class="keyword">True</span>)</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tutorial-card">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Run Your App</h3>
+                    <p>Execute your Flask application:</p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code>python app.py</code></pre>
+                    </div>
+                    <p class="note">Visit <code class="inline-code">http://localhost:5000</code> in your browser!</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="basics" class="section">
+            <h2 class="section-title">Flask Basics</h2>
+
+            <div class="concept-card">
+                <h3>Understanding the Application Object</h3>
+                <p>The Flask application object is the central registry for your web app:</p>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre><code><span class="keyword">from</span> flask <span class="keyword">import</span> Flask
+
+<span class="comment"># Create an instance of Flask</span>
+app = Flask(__name__)
+
+<span class="comment"># __name__ helps Flask locate resources</span></code></pre>
+                </div>
+            </div>
+
+            <div class="concept-card">
+                <h3>Debug Mode</h3>
+                <p>Enable debug mode for automatic reloading and better error messages:</p>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre><code>app.run(debug=<span class="keyword">True</span>)  <span class="comment"># Development only!</span></code></pre>
+                </div>
+                <div class="warning-box">
+                    ⚠️ <strong>Warning:</strong> Never use debug mode in production!
+                </div>
+            </div>
+        </section>
+
+        <section id="routing" class="section">
+            <h2 class="section-title">Routing & Views</h2>
+
+            <div class="concept-card">
+                <h3>Basic Routes</h3>
+                <p>Routes map URLs to Python functions:</p>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre><code><span class="decorator">@app.route</span>(<span class="string">'/'</span>)
+<span class="keyword">def</span> <span class="function">index</span>():
+    <span class="keyword">return</span> <span class="string">'Home Page'</span>
+
+<span class="decorator">@app.route</span>(<span class="string">'/about'</span>)
+<span class="keyword">def</span> <span class="function">about</span>():
+    <span class="keyword">return</span> <span class="string">'About Page'</span></code></pre>
+                </div>
+            </div>
+
+            <div class="concept-card">
+                <h3>Dynamic Routes</h3>
+                <p>Capture values from the URL:</p>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre><code><span class="decorator">@app.route</span>(<span class="string">'/user/&lt;username&gt;'</span>)
+<span class="keyword">def</span> <span class="function">show_user</span>(username):
+    <span class="keyword">return</span> <span class="string">f'User: {username}'</span>
+
+<span class="decorator">@app.route</span>(<span class="string">'/post/&lt;int:post_id&gt;'</span>)
+<span class="keyword">def</span> <span class="function">show_post</span>(post_id):
+    <span class="keyword">return</span> <span class="string">f'Post ID: {post_id}'</span></code></pre>
+                </div>
+            </div>
+
+            <div class="concept-card">
+                <h3>HTTP Methods</h3>
+                <p>Handle different HTTP methods:</p>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre><code><span class="keyword">from</span> flask <span class="keyword">import</span> request
+
+<span class="decorator">@app.route</span>(<span class="string">'/login'</span>, methods=[<span class="string">'GET'</span>, <span class="string">'POST'</span>])
+<span class="keyword">def</span> <span class="function">login</span>():
+    <span class="keyword">if</span> request.method == <span class="string">'POST'</span>:
+        <span class="keyword">return</span> <span class="string">'Processing login...'</span>
+    <span class="keyword">else</span>:
+        <span class="keyword">return</span> <span class="string">'Show login form'</span></code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="templates" class="section">
+            <h2 class="section-title">Templates & Rendering</h2>
+
+            <div class="concept-card">
+                <h3>Using Jinja2 Templates</h3>
+                <p>Flask uses Jinja2 for templating. Create a <code class="inline-code">templates</code> folder:</p>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre><code><span class="keyword">from</span> flask <span class="keyword">import</span> render_template
+
+<span class="decorator">@app.route</span>(<span class="string">'/hello/&lt;name&gt;'</span>)
+<span class="keyword">def</span> <span class="function">hello</span>(name):
+    <span class="keyword">return</span> render_template(<span class="string">'hello.html'</span>, name=name)</code></pre>
+                </div>
+                <p class="note">Template file: <code class="inline-code">templates/hello.html</code></p>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre><code><span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;title&gt;</span>Hello<span class="tag">&lt;/title&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+    <span class="tag">&lt;h1&gt;</span>Hello, {{ name }}!<span class="tag">&lt;/h1&gt;</span>
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="examples" class="section">
+            <h2 class="section-title">Complete Examples</h2>
+
+            <div class="example-tabs">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="showTab('api')">REST API</button>
+                    <button class="tab-btn" onclick="showTab('form')">Form Handling</button>
+                    <button class="tab-btn" onclick="showTab('json')">JSON Response</button>
+                </div>
+
+                <div id="api" class="tab-content active">
+                    <h3>Simple REST API</h3>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code><span class="keyword">from</span> flask <span class="keyword">import</span> Flask, jsonify
+
+app = Flask(__name__)
+
+tasks = [
+    {<span class="string">'id'</span>: <span class="number">1</span>, <span class="string">'title'</span>: <span class="string">'Learn Flask'</span>, <span class="string">'done'</span>: <span class="keyword">False</span>},
+    {<span class="string">'id'</span>: <span class="number">2</span>, <span class="string">'title'</span>: <span class="string">'Build an API'</span>, <span class="string">'done'</span>: <span class="keyword">False</span>}
+]
+
+<span class="decorator">@app.route</span>(<span class="string">'/api/tasks'</span>, methods=[<span class="string">'GET'</span>])
+<span class="keyword">def</span> <span class="function">get_tasks</span>():
+    <span class="keyword">return</span> jsonify({<span class="string">'tasks'</span>: tasks})
+
+<span class="decorator">@app.route</span>(<span class="string">'/api/tasks/&lt;int:task_id&gt;'</span>, methods=[<span class="string">'GET'</span>])
+<span class="keyword">def</span> <span class="function">get_task</span>(task_id):
+    task = [t <span class="keyword">for</span> t <span class="keyword">in</span> tasks <span class="keyword">if</span> t[<span class="string">'id'</span>] == task_id]
+    <span class="keyword">if</span> len(task) == <span class="number">0</span>:
+        <span class="keyword">return</span> jsonify({<span class="string">'error'</span>: <span class="string">'Not found'</span>}), <span class="number">404</span>
+    <span class="keyword">return</span> jsonify({<span class="string">'task'</span>: task[<span class="number">0</span>]})</code></pre>
+                    </div>
+                </div>
+
+                <div id="form" class="tab-content">
+                    <h3>Form Handling</h3>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code><span class="keyword">from</span> flask <span class="keyword">import</span> Flask, request, render_template
+
+<span class="decorator">@app.route</span>(<span class="string">'/submit'</span>, methods=[<span class="string">'GET'</span>, <span class="string">'POST'</span>])
+<span class="keyword">def</span> <span class="function">submit_form</span>():
+    <span class="keyword">if</span> request.method == <span class="string">'POST'</span>:
+        username = request.form[<span class="string">'username'</span>]
+        email = request.form[<span class="string">'email'</span>]
+        
+        <span class="comment"># Process the form data</span>
+        <span class="keyword">return</span> <span class="string">f'Received: {username}, {email}'</span>
+    
+    <span class="keyword">return</span> render_template(<span class="string">'form.html'</span>)</code></pre>
+                    </div>
+                </div>
+
+                <div id="json" class="tab-content">
+                    <h3>JSON Response</h3>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre><code><span class="keyword">from</span> flask <span class="keyword">import</span> Flask, jsonify, request
+
+<span class="decorator">@app.route</span>(<span class="string">'/api/data'</span>, methods=[<span class="string">'POST'</span>])
+<span class="keyword">def</span> <span class="function">process_data</span>():
+    data = request.get_json()
+    
+    <span class="comment"># Process the JSON data</span>
+    result = {
+        <span class="string">'status'</span>: <span class="string">'success'</span>,
+        <span class="string">'received'</span>: data,
+        <span class="string">'processed'</span>: <span class="keyword">True</span>
+    }
+    
+    <span class="keyword">return</span> jsonify(result), <span class="number">200</span></code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section resources-section">
+            <h2 class="section-title">Next Steps</h2>
+            <div class="resources-grid">
+                <a href="https://flask.palletsprojects.com/" target="_blank" class="resource-card">
+                    <div class="resource-icon">📖</div>
+                    <h3>Official Documentation</h3>
+                    <p>Comprehensive Flask documentation</p>
+                </a>
+                <a href="https://flask.palletsprojects.com/en/latest/tutorial/" target="_blank" class="resource-card">
+                    <div class="resource-icon">🎓</div>
+                    <h3>Official Tutorial</h3>
+                    <p>Build a complete application</p>
+                </a>
+                <a href="https://github.com/pallets/flask" target="_blank" class="resource-card">
+                    <div class="resource-icon">💻</div>
+                    <h3>GitHub Repository</h3>
+                    <p>Explore the source code</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Built with ❤️ for Flask learners</p>
+            <p class="footer-note">Start building amazing web applications today!</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
